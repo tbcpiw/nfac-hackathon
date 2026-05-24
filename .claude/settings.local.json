@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node --check \"c:\\\\Users\\\\abdum\\\\OneDrive\\\\Документы\\\\My_projects\\\\nfac-hackathon\\\\game.js\")",
+      "Bash(node -e ' *)",
+      "PowerShell($dir = \"$env:TEMP\\\\duodash-driver\"; New-Item -ItemType Directory -Force -Path $dir | Out-Null; Set-Location $dir; npm init -y | Out-Null; npm install puppeteer-core@23 2>&1 | Select-Object -Last 3)",
+      "PowerShell(Set-Location \"$env:TEMP\\\\duodash-driver\"; node play.js)"
+    ]
+  }
+}

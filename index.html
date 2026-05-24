@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DUO DASH — Cooperative Geometry Dash</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="game-wrap">
+    <canvas id="game" width="960" height="540"></canvas>
+
+    <!-- HUD overlay -->
+    <div id="hud">
+      <div class="hud-row">
+        <span class="tag p1">P1 ⬛ jump: <b>W / Space</b></span>
+        <span class="tag p2">P2 ⬛ jump: <b>↑ Arrow</b></span>
+        <span class="tag neutral">restart: <b>R</b></span>
+      </div>
+    </div>
+
+    <!-- Start / win / lose screens -->
+    <div id="overlay" class="overlay show">
+      <div class="panel">
+        <h1>DUO DASH</h1>
+        <p class="subtitle">A two-square cooperative auto-runner</p>
+        <ul class="rules">
+          <li>Both squares run right <b>automatically</b> and forever forward.</li>
+          <li><span class="k">W&nbsp;/&nbsp;Space</span> jumps <b class="c1">Player&nbsp;1</b> · <span class="k">↑</span> jumps <b class="c2">Player&nbsp;2</b>.</li>
+          <li><b class="portal">Slow portals</b> slow the first square that touches them — <i>jump over one to skip it</i>. Use this to desync the squares.</li>
+          <li>A slowed square is still <b>solid</b>: the faster square can't push through it — but it <b>can stand on top of it</b>.</li>
+          <li><b>Obstacle 1 — Gate:</b> let one square lag onto a <b class="btn">pressure plate</b> to hold a <b class="gate">gate</b> open while the other passes.</li>
+          <li><b>Obstacle 2 — Wall:</b> a <b>solid wall</b> too tall to jump. Stack the rear square <b>on top of</b> the slowed front one to climb it; once it's over, the wall's top is removed so the other can follow.</li>
+          <li><b class="flip">Role Flip portals</b> swap the squares' physics: one becomes <b>slow + high-jump</b>, the other <b>fast + low-jump</b>. Roles persist until the next flip.</li>
+          <li><b>Both</b> squares must reach the flag. Spikes &amp; the gate are deadly; the wall just blocks.</li>
+        </ul>
+        <label class="opt"><input type="checkbox" id="practice-toggle" /> <b>Practice Mode</b> — respawn at checkpoints instead of restarting <span class="k">P</span></label>
+        <button id="start-btn">START</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
